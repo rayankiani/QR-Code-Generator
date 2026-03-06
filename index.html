@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart QR Code Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="bg-canvas" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="floating-shape shape-1"></div>
+  <div class="floating-shape shape-2"></div>
+  <div class="floating-shape shape-3"></div>
+  <div class="floating-shape shape-4"></div>
+  <div class="floating-shape shape-5"></div>
+</div>
+
+<div class="app-wrapper">
+
+<!-- Header -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <div class="logo-dot"></div><div class="logo-dot"></div>
+      <div class="logo-dot"></div><div class="logo-dot"></div>
+    </div>
+    QRcraft
+  </div>
+  <div class="header-right">
+    <span class="badge">FREE</span>
+    <div class="theme-toggle-wrap">
+      <span class="theme-label" id="theme-label">🌙</span>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-eyebrow">✦ No sign-up required</div>
+  <h1>Smart <span class="gradient-text">QR Code</span><br/>Generator</h1>
+  <p>Generate beautiful, customizable QR codes instantly — for URLs, text, Wi-Fi, email & more.</p>
+</section>
+
+<!-- Main -->
+<main>
+  <div class="generator-grid">
+
+    <!-- LEFT: Config Panel -->
+    <div>
+
+      <!-- Type Selector -->
+      <div class="glass-card" style="margin-bottom:20px">
+        <p class="card-title"><span class="card-title-dot"></span> Content Type</p>
+        <div class="type-tabs" id="type-tabs">
+          <button class="type-tab active" data-type="url"><span class="tab-icon">🔗</span> URL</button>
+          <button class="type-tab" data-type="text"><span class="tab-icon">📝</span> Text</button>
+          <button class="type-tab" data-type="email"><span class="tab-icon">✉️</span> Email</button>
+          <button class="type-tab" data-type="phone"><span class="tab-icon">📞</span> Phone</button>
+          <button class="type-tab" data-type="wifi"><span class="tab-icon">📶</span> Wi-Fi</button>
+        </div>
+
+        <!-- URL -->
+        <div class="type-content" id="content-url">
+          <div class="input-group">
+            <label>Website URL <span class="char-counter" id="counter-url">0 / 500</span></label>
+            <input type="url" id="input-url" placeholder="https://example.com" maxlength="500" data-tip="Enter a full URL including https://" />
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="type-content" id="content-text" style="display:none">
+          <div class="input-group">
+            <label>Plain Text <span class="char-counter" id="counter-text">0 / 900</span></label>
+            <textarea id="input-text" rows="4" placeholder="Type anything here..." maxlength="900" data-tip="Any text up to 900 characters"></textarea>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="type-content" id="content-email" style="display:none">
+          <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="input-email" placeholder="hello@example.com" data-tip="Will open email app on scan" />
+          </div>
+          <div class="input-group">
+            <label>Subject (optional)</label>
+            <input type="text" id="input-email-subject" placeholder="Email subject" />
+          </div>
+          <div class="input-group">
+            <label>Body (optional)</label>
+            <textarea id="input-email-body" rows="3" placeholder="Email body..."></textarea>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="type-content" id="content-phone" style="display:none">
+          <div class="input-group">
+            <label>Phone Number</label>
+            <input type="tel" id="input-phone" placeholder="+1 234 567 8900" data-tip="Include country code for international" />
+          </div>
+        </div>
+
+        <!-- WiFi -->
+        <div class="type-content wifi-fields" id="content-wifi" style="display:none">
+          <div class="input-group">
+            <label>Network Name (SSID)</label>
+            <input type="text" id="input-wifi-ssid" placeholder="MyNetwork" />
+          </div>
+          <div class="wifi-row">
+            <div class="input-group" style="margin-bottom:0">
+              <label>Password</label>
+              <input type="text" id="input-wifi-pass" placeholder="Password" />
+            </div>
+            <div class="input-group" style="margin-bottom:0">
+              <label>Encryption</label>
+              <select id="input-wifi-enc">
+                <option value="WPA">WPA/WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="error-msg" id="error-msg">⚠️ Please enter valid content before generating.</div>
+      </div>
+
+      <!-- Customization -->
+      <div class="glass-card" style="margin-bottom:20px">
+        <p class="card-title"><span class="card-title-dot"></span> Customize</p>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <label>QR Size</label>
+            <div class="slider-wrap">
+              <input type="range" id="qr-size" min="128" max="512" value="256" step="32" />
+              <span id="size-label">256</span>
+            </div>
+          </div>
+          <div class="control-item">
+            <label>Quiet Zone</label>
+            <div class="slider-wrap">
+              <input type="range" id="qr-margin" min="0" max="5" value="2" />
+              <span id="margin-label">2</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <label>QR Color</label>
+            <div class="color-row">
+              <input type="color" id="color-dark" value="#000000" data-tip="QR module color" />
+              <input type="text" class="color-hex" id="color-dark-hex" value="#000000" maxlength="7" />
+            </div>
+          </div>
+          <div class="control-item">
+            <label>Background</label>
+            <div class="color-row">
+              <input type="color" id="color-light" value="#ffffff" data-tip="QR background color" />
+              <input type="text" class="color-hex" id="color-light-hex" value="#ffffff" maxlength="7" />
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="toggle-wrap">
+          <span class="toggle-label">Rounded modules</span>
+          <button class="toggle-switch" id="toggle-rounded" aria-label="Rounded modules"></button>
+        </div>
+
+        <div class="toggle-wrap">
+          <span class="toggle-label">High resolution export (2×)</span>
+          <button class="toggle-switch" id="toggle-hires" aria-label="High resolution"></button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Logo Upload -->
+        <div class="control-item" style="margin-top:14px">
+          <label style="margin-bottom:10px;display:block;font-size:0.8rem;color:var(--text-secondary)">Center Logo (optional)</label>
+          <div class="logo-upload-zone" id="logo-zone" data-tip="Drag & drop or click to upload">
+            <div id="logo-placeholder">
+              <div class="upload-icon">🖼️</div>
+              <div class="upload-text">Drag & drop or click to upload logo</div>
+            </div>
+            <div id="logo-preview-container" style="display:none">
+              <div class="logo-preview-wrap">
+                <img class="logo-preview" id="logo-preview-img" alt="Logo" />
+                <button class="logo-remove" id="logo-remove" aria-label="Remove logo">✕</button>
+              </div>
+            </div>
+            <input type="file" id="logo-input" accept="image/*" aria-label="Upload logo" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="glass-card">
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-generate">
+            <span class="btn-icon">✨</span> Generate QR
+          </button>
+          <button class="btn btn-ghost" id="btn-clear" data-tip="Reset everything">
+            <span class="btn-icon">🗑️</span> Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Preview Panel -->
+    <div class="preview-panel">
+      <div class="glass-card" style="padding:0;overflow:hidden">
+        <div class="qr-display" id="qr-display">
+          <div class="loading-ring" id="loading-ring"></div>
+          <div id="qr-placeholder-ui" class="qr-placeholder">
+            <div class="qr-placeholder-icon">
+              <div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div>
+            </div>
+            <p style="font-size:0.82rem">Your QR will appear here</p>
+          </div>
+          <div id="qr-output" style="display:none"></div>
+        </div>
+        <div class="export-buttons" id="export-buttons">
+          <button class="btn-export" id="btn-png" data-tip="Download PNG" disabled>
+            <span class="btn-export-icon">⬇️</span> PNG
+          </button>
+          <button class="btn-export" id="btn-svg" data-tip="Download SVG" disabled>
+            <span class="btn-export-icon">⬇️</span> SVG
+          </button>
+          <button class="btn-export" id="btn-copy" data-tip="Copy to clipboard" disabled>
+            <span class="btn-export-icon">📋</span> Copy
+          </button>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="glass-card history-section">
+        <p class="card-title"><span class="card-title-dot"></span> Recent History</p>
+        <div class="history-grid" id="history-grid">
+          <div class="history-empty" id="history-empty" style="grid-column:span 5">No history yet</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  Built with ❤️ | Rayan Ali Kayani &nbsp;·&nbsp;
+  <a href="#">QRcraft</a> — Free forever, no sign-up needed.
+</footer>
+
+</div><!-- .app-wrapper -->
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script src="script.js"></script>
+</body>
+</html>
+
