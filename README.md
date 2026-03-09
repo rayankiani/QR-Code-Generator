@@ -1,135 +1,179 @@
-# QRcraft - Smart QR Code Generator
+# QRcraft
 
-Modern, responsive, and fully client-side QR code generator built with **HTML, CSS, and JavaScript**.
+<p align="center">
+  <strong>Modern, responsive, fully client-side QR Code Generator</strong><br />
+  Create beautiful QR codes for URL, Text, Email, Phone, and Wi-Fi in seconds.
+</p>
 
-Generate QR codes for URLs, text, email, phone numbers, and Wi-Fi credentials with live preview, customization options, logo upload, export tools, and recent history.
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#usage">Usage</a> •
+  <a href="#project-structure">Structure</a> •
+  <a href="#roadmap">Roadmap</a>
+</p>
+
+---
+
+## Preview
+
+> Add your screenshots here for an even better GitHub presentation.
+
+```text
+assets/
+  preview-desktop.png
+  preview-mobile.png
+```
+
+Then embed like this:
+
+```md
+![QRcraft Desktop](assets/preview-desktop.png)
+![QRcraft Mobile](assets/preview-mobile.png)
+```
+
+---
 
 ## Features
 
-- Multiple content types:
-  - URL
-  - Plain text
-  - Email (`mailto:` with optional subject/body)
-  - Phone (`tel:`)
-  - Wi-Fi (`WIFI:T:...;S:...;P:...;;`)
-- Live QR generation with input debounce
-- Customization controls:
-  - QR size (128 to 512)
-  - Quiet zone (margin)
-  - Foreground/background color pickers with hex input
-  - Rounded visual style toggle
-  - High-resolution export toggle (2x canvas render)
-- Optional center logo upload:
-  - Click-to-upload or drag-and-drop
-  - Logo preview and remove action
-- Export options:
-  - Download as PNG
-  - Download as SVG
-  - Copy QR image to clipboard
-- Recent history panel (last 5 generated items in current session)
-- Dark/light theme toggle
+### Smart input modes
+- URL
+- Plain Text
+- Email (`mailto:` with subject/body support)
+- Phone (`tel:`)
+- Wi-Fi (`WIFI:T:...;S:...;P:...;;`)
+
+### Customization
+- QR size control (`128` to `512`)
+- Quiet zone/margin control
+- Foreground and background color pickers with HEX input
+- Rounded visual style toggle
+- High-resolution render mode (2x output)
+- Optional center logo upload (click or drag/drop)
+
+### Export & productivity
+- Download as PNG
+- Download as SVG
+- Copy QR image to clipboard (with fallback)
+- Recent history panel (last 5 generated codes)
 - Toast notifications and validation feedback
-- Mobile-friendly responsive layout
+- Dark/Light theme support
+- Fully responsive layout for desktop and mobile
+
+### Current default style
+- QR modules color: `#ffffff` (white)
+- Background color: `#000000` (black)
+
+---
 
 ## Tech Stack
 
-- **HTML5**
-- **CSS3** (custom properties, glassmorphism UI, animations, responsive breakpoints)
-- **Vanilla JavaScript (ES6)**
-- **[qrcodejs](https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js)** for QR generation
-- **Google Fonts**: Syne + DM Sans
+- HTML5
+- CSS3 (custom properties, animations, responsive breakpoints)
+- Vanilla JavaScript (ES6)
+- [qrcodejs](https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js)
+- Google Fonts: Syne + DM Sans
 
-## Project Structure
+---
 
-```text
-QR-Code-Generator/
-|-- index.html    # App layout and UI structure
-|-- style.css     # Theme, layout, effects, responsive styling
-|-- script.js     # App logic: generation, customization, export, history
-|-- README.md
-```
+## Quick Start
 
-## Getting Started
-
-### 1. Clone the repository
+### 1. Clone repository
 
 ```bash
 git clone https://github.com/<your-username>/<your-repo-name>.git
 cd <your-repo-name>
 ```
 
-### 2. Run locally
+### 2. Run project
 
-Because this is a static frontend project, you can run it by opening `index.html` directly in your browser.
+This is a static frontend project, so you can open `index.html` directly in browser.
 
-For best development experience, use a local server (for example VS Code Live Server):
+Recommended: run with a local server.
 
 ```bash
-# Example using Python
+# Example
 python -m http.server 5500
 ```
 
-Then open:
+Open:
 
 `http://localhost:5500`
 
-## How to Use
+---
 
-1. Select a content type (URL, Text, Email, Phone, Wi-Fi).
-2. Enter your content in the input field(s).
-3. Adjust customization options:
-   - size
-   - quiet zone
-   - colors
-   - rounded style
-   - high-resolution mode
+## Usage
+
+1. Select QR type (URL/Text/Email/Phone/Wi-Fi).
+2. Enter required data.
+3. Customize size, margin, colors, rounded style, and quality.
 4. Optionally upload a center logo.
-5. Click **Generate QR** (live updates also run automatically while typing).
-6. Export using **PNG**, **SVG**, or **Copy**.
-7. Reuse previous outputs from **Recent History**.
+5. Generate QR (live updates also work while typing).
+6. Export via PNG, SVG, or Copy.
+7. Reuse from Recent History if needed.
 
-## Export Notes
+---
 
-- **PNG**: direct canvas export (`toDataURL`).
-- **SVG**: exported as an SVG wrapper containing the generated QR image.
-- **Copy**: attempts clipboard image write first; falls back to copying the data URL when needed.
+## Project Structure
 
-## Browser Compatibility
+```text
+QR-Code-Generator/
+|-- index.html    # UI structure
+|-- style.css     # Visual styling and responsiveness
+|-- script.js     # Generation logic, customization, export, history
+|-- README.md
+```
 
-Works in modern Chromium, Firefox, and Safari-based browsers.
+---
 
-Clipboard image copy support can vary by browser permissions and API availability.
+## Browser Support
 
-## Current Limitations
+- Chrome / Edge (Chromium): Full support
+- Firefox: Supported
+- Safari: Supported
 
-- History is in-memory only (not persisted after page refresh).
-- Rounded mode is a visual post-processing effect, not full per-module matrix rounding.
-- SVG export embeds the rendered image, so it is not a fully vectorized QR module map.
-- Theme choice is not currently stored in local storage.
+Note: Clipboard image writing depends on browser permission and API support.
 
-## Future Improvements
+---
 
-- Persist history and theme settings with `localStorage`
-- True vector SVG generation from QR matrix data
-- Full rounded-module renderer
-- Additional QR presets (vCard, WhatsApp, SMS, location)
-- PWA/offline support
+## Limitations
 
-## Author
+- History is session-only (not persisted after refresh)
+- Rounded mode is visual post-processing, not matrix-level rounded modules
+- SVG export wraps rendered image (not pure vector module map)
+- Theme preference is not yet stored in `localStorage`
 
-Built by **Rayan Ali Kayani**.
+---
+
+## Roadmap
+
+- Persist theme and history in `localStorage`
+- True vector SVG generation from matrix data
+- Advanced QR presets (vCard, WhatsApp, SMS, Geo location)
+- PWA + offline support
+- Batch QR generation
+
+---
 
 ## Contributing
 
-Contributions, suggestions, and issue reports are welcome.
+Contributions are welcome.
 
-1. Fork the repository
-2. Create your feature branch
-3. Commit your changes
-4. Open a pull request
+1. Fork repository
+2. Create feature branch
+3. Commit changes
+4. Open Pull Request
+
+---
+
+## Author
+
+Built by **Rayan Ali Kayani**
+
+---
 
 ## License
 
-No license file is currently included in this repository.
+No license file is included yet.
 
-If you plan to make this open source for reuse, add a license (for example, MIT) in a `LICENSE` file.
+Recommended: add an MIT license in `LICENSE` for open-source reuse.

@@ -254,8 +254,8 @@ function generateQR() {
 
       const size = +qrSizeSlider.value;
       const margin = +qrMarginSlider.value;
-      const dark = colorDarkHex.value || '#000000';
-      const light = colorLightHex.value || '#ffffff';
+      const dark = colorDarkHex.value || '#ffffff';
+      const light = colorLightHex.value || '#000000';
 
       // Generate QR via qrcodejs into a temp div
       const tempDiv = document.createElement('div');
@@ -381,8 +381,8 @@ function finalize(canvas, data) {
 /* Build a minimal SVG fallback */
 function buildSVG(data) {
   const size = +qrSizeSlider.value;
-  const dark = colorDarkHex.value || '#000000';
-  const light = colorLightHex.value || '#ffffff';
+  const dark = colorDarkHex.value || '#ffffff';
+  const light = colorLightHex.value || '#000000';
   qrSVGContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
   <rect width="${size}" height="${size}" fill="${light}"/>
   <!-- QR data embedded as PNG -->
@@ -459,8 +459,8 @@ btnClear.addEventListener('click', () => {
   $('counter-text').textContent = '0 / 900';
 
   // Reset colors
-  colorDark.value = '#000000'; colorDarkHex.value = '#000000';
-  colorLight.value = '#ffffff'; colorLightHex.value = '#ffffff';
+  colorDark.value = '#ffffff'; colorDarkHex.value = '#ffffff';
+  colorLight.value = '#000000'; colorLightHex.value = '#000000';
 
   // Reset toggles
   toggleRounded.classList.remove('on'); isRounded = false;
